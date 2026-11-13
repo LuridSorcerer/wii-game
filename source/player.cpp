@@ -7,15 +7,20 @@ Player::Player() {
     velocity.y = 0.0f;
     w = 32;
     h = 48;
+    onground = false;
 }
 
 void Player::update(float deltaTime) {
 		// limit player speed
 		clamp(&velocity.x, -MAXSPEED, MAXSPEED);
-		clamp(&velocity.y, -MAXSPEED, MAXSPEED);
+		// clamp(&velocity.y, -MAXSPEED, MAXSPEED);
 
 		// move player
 	    location += (velocity * deltaTime);
+	    
+	    // assume player is not on ground
+	    // will be set to true while handling block collison
+	    onground = false;
 }
 
 float Player::left()   const { return location.x - (w/2.0f); }

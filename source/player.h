@@ -5,11 +5,13 @@
 #include "utils.h"
 
 constexpr float MAXSPEED = 200.0f;
+constexpr float JUMP     = 5000.0f;
 
 class Player {
 public:
 	vec2 location, velocity;
 	float w, h;
+	bool onground;
 	
 	Player();
 	void update(float deltaTime);

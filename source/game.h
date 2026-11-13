@@ -26,6 +26,7 @@ constexpr u32 SOLID_WHITE    = 0xFFFFFFFF;
 
 constexpr float ACCEL    = 500.0f;
 constexpr float FRICTION = 1000.0f;
+constexpr float GRAVITY  = 1000.0f;
 
 class Game {
 

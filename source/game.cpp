@@ -9,6 +9,7 @@ void Game::init() {
 
     blocks.push_back( Block(200,400,300,10) );
     blocks.push_back( Block(400,200,30,300) );
+    blocks.push_back( Block(300,300,50, 50) );
 }
 
 void Game::update() {
@@ -17,6 +18,9 @@ void Game::update() {
 
     // read controller state
     updateControls(p, timer.getDeltaTime());
+    
+    // apply gravity
+    p.velocity.y += GRAVITY * timer.getDeltaTime();
 
     // move player
     p.update(timer.getDeltaTime());
@@ -81,7 +85,7 @@ void Game::applyFriction(float& velocity, float frictionAmount) {
 
 void Game::updateControls(Player& p, float deltaTime) {
 		WPAD_ScanPads();
-		//u32 pressed = WPAD_ButtonsDown(0);
+		u32 pressed = WPAD_ButtonsDown(0);
 		u32 held = WPAD_ButtonsHeld(0);
 
 		float inputX = 0.0f;
@@ -91,12 +95,18 @@ void Game::updateControls(Player& p, float deltaTime) {
 		if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
 		if (held & WPAD_BUTTON_UP   ) { inputY -= 1.0f; }
 		if (held & WPAD_BUTTON_DOWN ) { inputY += 1.0f; }
+		
+		if (pressed & WPAD_BUTTON_A ) {
+			if ( p.onground ) { p.velocity.y -= 500.0f; }
+		}
 
 		p.velocity.x += inputX * ACCEL * deltaTime;
 		p.velocity.y += inputY * ACCEL * deltaTime;
 
-		if (inputX == 0.0f) { applyFriction(p.velocity.x, FRICTION * deltaTime); }
-		if (inputY == 0.0f) { applyFriction(p.velocity.y, FRICTION * deltaTime); }
+		if (p.onground && inputX == 0.0f) {
+				applyFriction(p.velocity.x, FRICTION * deltaTime);
+		}
+		//if (inputY == 0.0f) { applyFriction(p.velocity.y, FRICTION * deltaTime); }
 }
 
 bool Game::isColliding(const Player& p, const Block& b) {
@@ -132,6 +142,7 @@ void Game::resolveCollision(Player& p, const Block& b) {
 		p.velocity.x = 0;
 	} else {
 		// SYS_Report("overlapY:%f \n",overlapY); 
+		if (p.top() < b.top()) { p.onground = true; }
 		p.location.y -= overlapY;
 		p.velocity.y = 0;
 	}
