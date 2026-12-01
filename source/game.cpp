@@ -15,6 +15,8 @@ void Game::init() {
 void Game::update() {
     // update delta time
     timer.update();
+    
+    // SYS_Report("Delta: %f\n", timer.getDeltaTime());
 
     // read controller state
     updateControls(p, timer.getDeltaTime());
