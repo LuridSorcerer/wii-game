@@ -11,6 +11,7 @@ int main(int argc, char **argv) {
 		g.render();
 	}
 
+	WPAD_Shutdown();
 	GRRLIB_Exit();
 
 	return 0;

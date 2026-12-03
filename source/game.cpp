@@ -16,8 +16,6 @@ void Game::update() {
 	// update delta time
 	timer.update();
 
-	// SYS_Report("Delta: %f\n", timer.getDeltaTime());
-
 	// read controller state
 	updateControls(p, timer.getDeltaTime());
 
@@ -43,7 +41,6 @@ void Game::update() {
 }
 
 void Game::render() {
-	// render
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
 	renderPlayer(p);
 	for (const auto& b : blocks) {
@@ -109,7 +106,6 @@ void Game::updateControls(Player& p, float deltaTime) {
 	if (p.onground && inputX == 0.0f) {
 			applyFriction(p.velocity.x, FRICTION * deltaTime);
 	}
-	//if (inputY == 0.0f) { applyFriction(p.velocity.y, FRICTION * deltaTime); }
 }
 
 bool Game::isColliding(const Player& p, const Block& b) {
@@ -140,11 +136,9 @@ void Game::resolveCollision(Player& p, const Block& b) {
 
 	// move on the shorter intrusion axis
 	if ( std::fabs(overlapX) < std::fabs(overlapY) ) {
-		// SYS_Report("overlapX:%f \n",overlapX);
 		p.location.x -= overlapX;
 		p.velocity.x = 0;
 	} else {
-		// SYS_Report("overlapY:%f \n",overlapY);
 		if (p.top() < b.top()) { p.onground = true; }
 		p.location.y -= overlapY;
 		p.velocity.y = 0;
