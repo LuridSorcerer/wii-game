@@ -102,7 +102,7 @@ void Game::updateControls(Player& p, float deltaTime) {
 	if (held & WPAD_BUTTON_DOWN ) { inputY += 1.0f; }
 
 	if (pressed & WPAD_BUTTON_A ) {
-		if ( p.onground ) { p.velocity.y -= 500.0f; }
+		if ( p.onground ) { p.velocity.y = JUMP; }
 	}
 
 	p.velocity.x += inputX * ACCEL * deltaTime;
