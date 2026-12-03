@@ -83,7 +83,7 @@ void Game::applyFriction(float& velocity, float frictionAmount) {
 	}
 }
 
-void Game::updateControls(Player& p, float deltaTime) {
+void Game::updateControls(Player& pl, float deltaTime) {
 	WPAD_ScanPads();
 	u32 pressed = WPAD_ButtonsDown(0);
 	u32 held = WPAD_ButtonsHeld(0);
@@ -94,49 +94,49 @@ void Game::updateControls(Player& p, float deltaTime) {
 	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
 
 	if (pressed & WPAD_BUTTON_A ) {
-		if ( p.onground ) { p.velocity.y = JUMPSPEED; }
+		if ( pl.onground ) { pl.velocity.y = JUMPSPEED; }
 	}
 
-	p.velocity.x += inputX * ACCEL * deltaTime;
+	pl.velocity.x += inputX * ACCEL * deltaTime;
 
 	if (p.onground && inputX == 0.0f) {
-		applyFriction(p.velocity.x, FRICTION * deltaTime);
+		applyFriction(pl.velocity.x, FRICTION * deltaTime);
 	}
 }
 
-bool Game::isColliding(const Player& p, const Block& b) {
-	return p.left()   < b.right()  &&
-		   p.right()  > b.left()   &&
-		   p.top()    < b.bottom() &&
-		   p.bottom() > b.top();
+bool Game::isColliding(const Player& pl, const Block& b) {
+	return pl.left()   < b.right()  &&
+		   pl.right()  > b.left()   &&
+		   pl.top()    < b.bottom() &&
+		   pl.bottom() > b.top();
 }
 
-void Game::resolveCollision(Player& p, const Block& b) {
+void Game::resolveCollision(Player& pl, const Block& b) {
 	// store the x-axis and y-axis overlap amounts
 	float overlapX = 0.0f;
 	float overlapY = 0.0f;
 
 	// calculate x-axis overlap
-	if ( p.left() < b.left() ) {
-		overlapX = p.right() - b.left();
+	if ( pl.left() < b.left() ) {
+		overlapX = pl.right() - b.left();
 	} else {
-		overlapX = p.left() - b.right();
+		overlapX = pl.left() - b.right();
 	}
 
 	// calculate y-axis overlap
-	if ( p.top() < b.top() ) {
-		overlapY = p.bottom() - b.top();
+	if ( pl.top() < b.top() ) {
+		overlapY = pl.bottom() - b.top();
 	} else {
-		overlapY = p.top()  - b.bottom();
+		overlapY = pl.top()  - b.bottom();
 	}
 
 	// move on the shorter intrusion axis
 	if ( std::fabs(overlapX) < std::fabs(overlapY) ) {
-		p.location.x -= overlapX;
-		p.velocity.x = 0;
+		pl.location.x -= overlapX;
+		pl.velocity.x = 0;
 	} else {
-		if (p.top() < b.top()) { p.onground = true; }
-		p.location.y -= overlapY;
-		p.velocity.y = 0;
+		if (pl.top() < b.top()) { pl.onground = true; }
+		pl.location.y -= overlapY;
+		pl.velocity.y = 0;
 	}
 }

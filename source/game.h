@@ -63,16 +63,16 @@ public:
 	void updateControls(Player&,float);
 
 	/* isColliding(const Player&, const Block&)
-	 * Check if the given player and block are overlapping. 
+	 * Check if the given player and block are overlapping.
 	 * Return true if collision is detected, false otherwise. */
 	bool isColliding(const Player&, const Block&);
 
 	/* resolveCollision(Player&, const Block&)
 	 * Handle collision between the given player and block. Determines
 	 * the direction of the smallest overlap and pushes the player out
-	 * on that axis. 
+	 * on that axis.
 	 * TODO: Is it a good idea to directly edit the player state in
-	 * this function? Is there a better collision direction algorithm? 
+	 * this function? Is there a better collision direction algorithm?
 	 * */
 	void resolveCollision(Player&, const Block&);
 };
