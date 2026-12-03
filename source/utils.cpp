@@ -1,6 +1,10 @@
 #include "utils.h"
 
-void clamp(float& f, float min, float max) {
-	if (f < min) {f = min;}
-	if (f > max) {f = max;}
+float clamp(const float& f, float min, float max) {
+	// DEBUG
+	// assert( min <= max);
+
+	if (f < min) { return min;}
+	if (f > max) { return max;}
+	else { return f; }
 }

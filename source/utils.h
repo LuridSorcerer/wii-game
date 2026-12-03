@@ -1,6 +1,9 @@
 #ifndef UTILS_H
 #define UTILS_H
 
-void clamp(float& f, float min, float max);
+#include <gccore.h>
+#include <cassert>
+
+float clamp(const float& f, float min, float max);
 
 #endif
