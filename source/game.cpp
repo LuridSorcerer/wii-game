@@ -34,9 +34,11 @@ void Game::update() {
 		}
 	}
 
-	// keep player on screen
-	clamp(&p.location.x, p.w/2, SCREEN_WIDTH  - (p.w/2));
-	clamp(&p.location.y, p.h/2, SCREEN_HEIGHT - (p.h/2));
+	// reset player if they fall off
+	if(p.top() > SCREEN_HEIGHT) {
+		p.location = vec2(100.0f, 100.0f);
+		p.velocity = vec2(0.0f, 0.0f);
+	}
 }
 
 void Game::render() {
