@@ -1,15 +1,18 @@
 #ifndef TIMER_H
 #define TIMER_H
 
+#include <gccore.h>
+#include <ogc/lwp_watchdog.h>
+
 class Timer {
 
 private:
 	float deltaTime;
-	unsigned long int currentTicks, lastTicks;
+	u64 currentTicks, lastTicks;
 
 public:
 	/* Timer(void)
-	* Create timer and initialize internal values */
+	 * Create timer and initialize internal values */
 	Timer();
 
 	/* update(void)
