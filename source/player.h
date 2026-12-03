@@ -2,8 +2,6 @@
 #define PLAYER_H
 
 #include "vec2.h"
-#include "utils.h"
-#include "physics.h"
 
 class Player {
 public:

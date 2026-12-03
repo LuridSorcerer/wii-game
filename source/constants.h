@@ -6,6 +6,15 @@
 constexpr u32 SCREEN_WIDTH  = 640;
 constexpr u32 SCREEN_HEIGHT = 480;
 
+constexpr float ACCEL    = 500.0f;
+constexpr float FRICTION = 1000.0f;
+constexpr float GRAVITY  = 1000.0f;
+
+constexpr float RUNSPEED  = 200.0f;
+constexpr float JUMPSPEED = -500.0f;
+constexpr float MAXRISESPEED = -1000.0f;
+constexpr float MAXFALLSPEED = 500.0f;
+
 constexpr u32 SOLID_RED      = 0xFF0000FF;
 constexpr u32 SOLID_GREEN    = 0x00FF00FF;
 constexpr u32 SOLID_BLUE     = 0x0000FFFF;
