@@ -4,6 +4,8 @@
 #include <gccore.h>
 #include <ogc/lwp_watchdog.h>
 
+#include "utils.h"
+
 class Timer {
 
 private:
