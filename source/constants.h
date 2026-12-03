@@ -1,6 +1,8 @@
 #ifndef CONSTANTS_H
 #define CONSTANTS_H
 
+#include <gctypes.h>
+
 constexpr u32 SCREEN_WIDTH  = 640;
 constexpr u32 SCREEN_HEIGHT = 480;
 
