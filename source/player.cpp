@@ -12,8 +12,8 @@ Player::Player() {
 
 void Player::update(float deltaTime) {
 	// limit player speed
-	clamp(&velocity.x, -MAXSPEED, MAXSPEED);
-	clamp(&velocity.y, -JUMP, MAXFALLSPEED);
+	clamp(velocity.x, -MAXSPEED, MAXSPEED);
+	clamp(velocity.y, -JUMP, MAXFALLSPEED);
 
 	// move player
 	location += (velocity * deltaTime);
