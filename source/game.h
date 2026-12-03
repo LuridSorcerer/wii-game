@@ -33,18 +33,18 @@ class Game {
 public: 
 	Timer timer;
 	Player p;
-    std::vector<Block> blocks;
+	std::vector<Block> blocks;
 
-    Game();
-    void init();
-    void update();
-    void render();
-    void renderPlayer(const Player&);
-    void renderBlock(const Block&);
-    void applyFriction(float&,float);
-    void updateControls(Player&,float);
-    bool isColliding(const Player&, const Block&);
-    void resolveCollision(Player&, const Block&);
+	Game();
+	void init();
+	void update();
+	void render();
+	void renderPlayer(const Player&);
+	void renderBlock(const Block&);
+	void applyFriction(float&,float);
+	void updateControls(Player&,float);
+	bool isColliding(const Player&, const Block&);
+	void resolveCollision(Player&, const Block&);
 };
 
 #endif

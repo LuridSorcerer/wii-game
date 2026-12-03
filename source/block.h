@@ -5,11 +5,11 @@
 
 class Block {
 public:
-    vec2 location;
-    float w, h;
+	vec2 location;
+	float w, h;
 
-    Block(float x, float y, float w, float h);
-    
+	Block(float x, float y, float w, float h);
+
 	float left() const;
 	float right() const;
 	float top() const;

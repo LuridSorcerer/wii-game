@@ -5,15 +5,15 @@
 
 Timer::Timer() {
 	deltaTime = 0.0f;
-    currentTicks = lastTicks = gettime();
+	currentTicks = lastTicks = gettime();
 }
 
 void Timer::update() {
-    lastTicks = currentTicks;
-    currentTicks = gettime();
-    deltaTime = ((currentTicks - lastTicks) / (float)TB_TIMER_CLOCK ) / 1000;
+	lastTicks = currentTicks;
+	currentTicks = gettime();
+	deltaTime = ((currentTicks - lastTicks) / (float)TB_TIMER_CLOCK ) / 1000;
 }
 
 float Timer::getDeltaTime() {
-    return deltaTime;
+	return deltaTime;
 }

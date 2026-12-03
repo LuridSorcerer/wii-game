@@ -10,7 +10,7 @@ int main(int argc, char **argv) {
 		g.update();
 		g.render();
 	}
-	
+
 	GRRLIB_Exit();
 
 	return 0;

@@ -1,10 +1,10 @@
 #include "block.h"
 
 Block::Block(float newX, float newY, float newW, float newH) {
-    location.x = newX;
-    location.y = newY;
-    w = newW;
-    h = newH;
+	location.x = newX;
+	location.y = newY;
+	w = newW;
+	h = newH;
 }
 
 float Block::left()   const { return location.x - (w/2.0f); }
