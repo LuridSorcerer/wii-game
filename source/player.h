@@ -6,6 +6,7 @@
 
 constexpr float MAXSPEED = 200.0f;
 constexpr float JUMP     = 5000.0f;
+constexpr float MAXFALLSPEED = 500.0f;
 
 class Player {
 public:
