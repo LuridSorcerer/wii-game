@@ -30,7 +30,7 @@ constexpr float GRAVITY  = 1000.0f;
 
 class Game {
 
-public: 
+public:
 	Timer timer;
 	Player p;
 	std::vector<Block> blocks;

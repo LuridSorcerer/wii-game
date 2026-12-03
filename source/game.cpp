@@ -72,7 +72,7 @@ void Game::renderBlock(const Block& b) {
 		b.h,
 		SOLID_RED,
 		true
-	);    
+	);
 }
 
 void Game::applyFriction(float& velocity, float frictionAmount) {
@@ -97,7 +97,7 @@ void Game::updateControls(Player& p, float deltaTime) {
 	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
 	if (held & WPAD_BUTTON_UP   ) { inputY -= 1.0f; }
 	if (held & WPAD_BUTTON_DOWN ) { inputY += 1.0f; }
-	
+
 	if (pressed & WPAD_BUTTON_A ) {
 		if ( p.onground ) { p.velocity.y -= 500.0f; }
 	}
@@ -126,7 +126,7 @@ void Game::resolveCollision(Player& p, const Block& b) {
 	// calculate x-axis overlap
 	if ( p.left() < b.left() ) {
 		overlapX = p.right() - b.left();
-	} else { 
+	} else {
 		overlapX = p.left() - b.right();
 	}
 
@@ -134,16 +134,16 @@ void Game::resolveCollision(Player& p, const Block& b) {
 	if ( p.top() < b.top() ) {
 		overlapY = p.bottom() - b.top();
 	} else {
-		overlapY = p.top()  - b.bottom(); 
+		overlapY = p.top()  - b.bottom();
 	}
 
 	// move on the shorter intrusion axis
 	if ( abs(overlapX) < abs(overlapY) ) {
-		// SYS_Report("overlapX:%f \n",overlapX); 
-		p.location.x -= overlapX; 
+		// SYS_Report("overlapX:%f \n",overlapX);
+		p.location.x -= overlapX;
 		p.velocity.x = 0;
 	} else {
-		// SYS_Report("overlapY:%f \n",overlapY); 
+		// SYS_Report("overlapY:%f \n",overlapY);
 		if (p.top() < b.top()) { p.onground = true; }
 		p.location.y -= overlapY;
 		p.velocity.y = 0;

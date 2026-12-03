@@ -12,10 +12,10 @@ public:
 	vec2 location, velocity;
 	float w, h;
 	bool onground;
-	
+
 	Player();
 	void update(float deltaTime);
-	
+
 	float left() const;
 	float right() const;
 	float top() const;
