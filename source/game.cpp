@@ -89,7 +89,6 @@ void Game::updateControls(Player& p, float deltaTime) {
 	u32 held = WPAD_ButtonsHeld(0);
 
 	float inputX = 0.0f;
-	float inputY = 0.0f;
 
 	if (held & WPAD_BUTTON_LEFT ) { inputX -= 1.0f; }
 	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
@@ -99,10 +98,9 @@ void Game::updateControls(Player& p, float deltaTime) {
 	}
 
 	p.velocity.x += inputX * ACCEL * deltaTime;
-	p.velocity.y += inputY * ACCEL * deltaTime;
 
 	if (p.onground && inputX == 0.0f) {
-			applyFriction(p.velocity.x, FRICTION * deltaTime);
+		applyFriction(p.velocity.x, FRICTION * deltaTime);
 	}
 }
 
