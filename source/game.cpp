@@ -141,7 +141,7 @@ void Game::resolveCollision(Player& p, const Block& b) {
 	}
 
 	// move on the shorter intrusion axis
-	if ( std::fabs(overlapX) < abs(overlapY) ) {
+	if ( std::fabs(overlapX) < std::fabs(overlapY) ) {
 		// SYS_Report("overlapX:%f \n",overlapX);
 		p.location.x -= overlapX;
 		p.velocity.x = 0;
