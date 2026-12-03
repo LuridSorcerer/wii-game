@@ -30,3 +30,9 @@ float Player::right()  const { return location.x + (w/2.0f); }
 float Player::top()    const { return location.y - (h/2.0f); }
 
 float Player::bottom() const { return location.y + (h/2.0f); }
+
+void Player::respawn() {
+	location = vec2(100.0f, 100.0f);
+	velocity = vec2(0.0f, 0.0f);
+	onground = false;
+}

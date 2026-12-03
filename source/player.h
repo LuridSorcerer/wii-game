@@ -38,6 +38,10 @@ public:
 	/* bottom(void)
 	 * Calculate and return the player's bottom edge y location */
 	float bottom() const;
+
+	/* respawn(void)
+	 * Reset player velocity and position. */
+	 void respawn();
 };
 
 #endif

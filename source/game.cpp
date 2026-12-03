@@ -34,9 +34,7 @@ void Game::update() {
 
 	// reset player if they fall off
 	if(p.top() > SCREEN_HEIGHT) {
-		p.location = vec2(100.0f, 100.0f);
-		p.velocity = vec2(0.0f, 0.0f);
-		clamp(p.location.x, 5,4);
+		p.respawn();
 	}
 }
 
