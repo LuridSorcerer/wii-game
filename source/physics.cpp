@@ -12,14 +12,14 @@ void Physics::applyFriction(float& velocity, float frictionAmount) {
 	}
 }
 
-bool Physics::isColliding(const Player& pl, const Block& b) {
+bool Physics::isColliding(const Box& pl, const Box& b) {
 	return pl.left()   < b.right()  &&
 		   pl.right()  > b.left()   &&
 		   pl.top()    < b.bottom() &&
 		   pl.bottom() > b.top();
 }
 
-void Physics::resolveCollision(Player& pl, const Block& b) {
+void Physics::resolveCollision(Box& pl, const Box& b) {
 	// store the x-axis and y-axis overlap amounts
 	float overlapX = 0.0f;
 	float overlapY = 0.0f;

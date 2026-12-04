@@ -1,16 +1,8 @@
 #include "block.h"
 
 Block::Block(float newX, float newY, float newW, float newH) {
-	location.x = newX;
-	location.y = newY;
-	w = newW;
-	h = newH;
+	box.location = vec2{newX, newY};
+	box.velocity = vec2{0.0f, 0.0f};
+	box.w = newW;
+	box.h = newH;
 }
-
-float Block::left()   const { return location.x - (w/2.0f); }
-
-float Block::right()  const { return location.x + (w/2.0f); }
-
-float Block::top()    const { return location.y - (h/2.0f); }
-
-float Block::bottom() const { return location.y + (h/2.0f); }

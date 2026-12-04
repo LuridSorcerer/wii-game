@@ -22,20 +22,20 @@ void Game::update() {
 	updateControls(p, timer.getDeltaTime());
 
 	// apply gravity
-	p.velocity.y += GRAVITY * timer.getDeltaTime();
+	p.box.velocity.y += GRAVITY * timer.getDeltaTime();
 
 	// move player
 	p.update(timer.getDeltaTime());
 
 	// check for collision
 	for ( auto& b : blocks ) {
-		if ( Physics::isColliding(p,b) ) {
-			Physics::resolveCollision(p,b);
+		if ( Physics::isColliding(p.box,b.box) ) {
+			Physics::resolveCollision(p.box,b.box);
 		}
 	}
 
 	// reset player if they fall off
-	if(p.top() > SCREEN_HEIGHT) {
+	if(p.box.top() > SCREEN_HEIGHT) {
 		p.respawn();
 	}
 }
@@ -50,26 +50,26 @@ void Game::render() {
 }
 
 void Game::renderPlayer(const Player& p) {
-	float halfwidth  = p.w / 2;
-	float halfheight = p.h / 2;
+	float halfwidth  = p.box.w / 2;
+	float halfheight = p.box.h / 2;
 	GRRLIB_Rectangle(
-		p.location.x - halfwidth,
-		p.location.y - halfheight,
-		p.w,
-		p.h,
+		p.box.location.x - halfwidth,
+		p.box.location.y - halfheight,
+		p.box.w,
+		p.box.h,
 		SOLID_WHITE,
 		true
 	);
 }
 
 void Game::renderBlock(const Block& b) {
-	float halfwidth  = b.w / 2;
-	float halfheight = b.h / 2;
+	float halfwidth  = b.box.w / 2;
+	float halfheight = b.box.h / 2;
 	GRRLIB_Rectangle(
-		b.location.x - halfwidth,
-		b.location.y - halfheight,
-		b.w,
-		b.h,
+		b.box.location.x - halfwidth,
+		b.box.location.y - halfheight,
+		b.box.w,
+		b.box.h,
 		SOLID_RED,
 		true
 	);
@@ -86,12 +86,12 @@ void Game::updateControls(Player& pl, float deltaTime) {
 	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
 
 	if (pressed & WPAD_BUTTON_A ) {
-		if ( pl.onground ) { pl.velocity.y = JUMPSPEED; }
+		if ( pl.box.onground ) { pl.box.velocity.y = JUMPSPEED; }
 	}
 
-	pl.velocity.x += inputX * ACCEL * deltaTime;
+	pl.box.velocity.x += inputX * ACCEL * deltaTime;
 
-	if (p.onground && inputX == 0.0f) {
-		Physics::applyFriction(pl.velocity.x, FRICTION * deltaTime);
+	if (p.box.onground && inputX == 0.0f) {
+		Physics::applyFriction(pl.box.velocity.x, FRICTION * deltaTime);
 	}
 }
