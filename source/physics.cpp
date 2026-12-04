@@ -1,8 +1,6 @@
 #include <cmath>
 
 #include "physics.h"
-#include "player.h"
-#include "block.h"
 
 void Physics::applyFriction(float& velocity, float frictionAmount) {
 	if (velocity > frictionAmount) {

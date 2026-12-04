@@ -13,6 +13,6 @@ void Timer::update() {
 	deltaTime = clamp(deltaTime, 0.0f, 0.03f);
 }
 
-float Timer::getDeltaTime() {
+float Timer::getDeltaTime() const {
 	return deltaTime;
 }

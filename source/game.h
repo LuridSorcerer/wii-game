@@ -6,7 +6,6 @@
 #include <ogc/lwp_watchdog.h>
 #include <grrlib.h>
 #include <vector>
-#include <cmath>
 
 #include "physics.h"
 #include "constants.h"

@@ -24,8 +24,7 @@ public:
 
 	/* getDeltaTime(void)
 	* Returns delta time in seconds. */
-	float getDeltaTime();
-
+	float getDeltaTime() const;
 };
 
 #endif

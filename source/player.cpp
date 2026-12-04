@@ -2,8 +2,8 @@
 #include "utils.h"
 #include "constants.h"
 
-Player::Player() {
-	box = Box( vec2(100.0,100.0), 32, 48 );
+Player::Player()
+	: box(vec2(),32,48) {
 	respawn();
 }
 
