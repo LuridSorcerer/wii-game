@@ -43,31 +43,15 @@ public:
 	 * are rendered to the display. */
 	void render();
 
-	/* renderPlayer(const Player&)
-	 * Draw the player character to the screen. */
-	void renderPlayer(const Player&);
-
-	/* renderBlock(const Block&)
-	 * Draw the requested block on the screen. */
-	void renderBlock(const Block&);
-
-	/* applyFriction(float& velocity, float frictionAmount)
-	 * Applies the specified amount of friction to the given velocity.
-	 * TODO: Change to const reference and return the new amount. */
-
+	/* renderBox(const Box&, u32 color)
+	 * Draw the requested bounding box in the specified color. */
+	void renderBox(const Box&, u32);
 
 	/* updateControls(Player& player, float deltaTime)
 	 * Read the game controller state and apply changes to the player.
 	 * TODO: Is it really a good idea to directly edit player state in
 	 * this way? */
 	void updateControls(Player&,float);
-
-	/* isColliding(const Player&, const Block&)
-	 * Check if the given player and block are overlapping.
-	 * Return true if collision is detected, false otherwise. */
-
-
-
 };
 
 #endif

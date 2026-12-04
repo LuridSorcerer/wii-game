@@ -1,3 +1,5 @@
+#include <cmath>
+
 #include "physics.h"
 #include "player.h"
 #include "block.h"

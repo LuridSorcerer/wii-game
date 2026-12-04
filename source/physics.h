@@ -1,12 +1,7 @@
 #ifndef PHYSICS_H
 #define PHYSICS_H
 
-#include <cmath>
-
 #include "box.h"
-
-class Player;
-class Block;
 
 class Physics {
 public:

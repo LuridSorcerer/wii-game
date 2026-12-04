@@ -2,7 +2,6 @@
 #define PLAYER_H
 
 #include "box.h"
-#include "vec2.h"
 
 class Player {
 public:
@@ -22,7 +21,7 @@ public:
 
 	/* respawn(void)
 	 * Reset player velocity and position. */
-	 void respawn();
+	void respawn();
 };
 
 #endif

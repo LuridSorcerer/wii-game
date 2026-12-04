@@ -2,7 +2,6 @@
 #define BLOCK_H
 
 #include "box.h"
-#include "vec2.h"
 
 class Block {
 public:

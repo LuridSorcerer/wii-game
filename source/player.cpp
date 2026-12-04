@@ -3,9 +3,8 @@
 #include "constants.h"
 
 Player::Player() {
+	box = Box( vec2(100.0,100.0), 32, 48 );
 	respawn();
-	box.w = 32;
-	box.h = 48;
 }
 
 void Player::update(float deltaTime) {

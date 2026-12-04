@@ -42,35 +42,20 @@ void Game::update() {
 
 void Game::render() {
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
-	renderPlayer(p);
+	renderBox(p.box, SOLID_WHITE);
 	for (const auto& b : blocks) {
-		renderBlock(b);
+		renderBox(b.box, SOLID_RED);
 	}
 	GRRLIB_Render();
 }
 
-void Game::renderPlayer(const Player& p) {
-	float halfwidth  = p.box.w / 2;
-	float halfheight = p.box.h / 2;
+void Game::renderBox(const Box& b, u32 color) {
 	GRRLIB_Rectangle(
-		p.box.location.x - halfwidth,
-		p.box.location.y - halfheight,
-		p.box.w,
-		p.box.h,
-		SOLID_WHITE,
-		true
-	);
-}
-
-void Game::renderBlock(const Block& b) {
-	float halfwidth  = b.box.w / 2;
-	float halfheight = b.box.h / 2;
-	GRRLIB_Rectangle(
-		b.box.location.x - halfwidth,
-		b.box.location.y - halfheight,
-		b.box.w,
-		b.box.h,
-		SOLID_RED,
+		b.left(),
+		b.top(),
+		b.w,
+		b.h,
+		color,
 		true
 	);
 }
@@ -91,7 +76,7 @@ void Game::updateControls(Player& pl, float deltaTime) {
 
 	pl.box.velocity.x += inputX * ACCEL * deltaTime;
 
-	if (p.box.onground && inputX == 0.0f) {
+	if (pl.box.onground && inputX == 0.0f) {
 		Physics::applyFriction(pl.box.velocity.x, FRICTION * deltaTime);
 	}
 }
