@@ -7,7 +7,8 @@ void Game::init() {
 	GRRLIB_Init();
 	WPAD_Init();
 
-	blocks.push_back( Block(200,400,300,10) );
+	blocks.push_back( Block(100,400,100,10) );
+	blocks.push_back( Block(225,400,100,10) );
 	blocks.push_back( Block(400,200,30,300) );
 	blocks.push_back( Block(300,300,50, 50) );
 
@@ -26,13 +27,7 @@ void Game::update() {
 
 	// move player
 	p.update(timer.getDeltaTime());
-
-	// check for collision
-	for ( auto& b : blocks ) {
-		if ( Physics::isColliding(p.box,b.box) ) {
-			Physics::resolveCollision(p.box,b.box);
-		}
-	}
+	Physics::moveWithCollision(p.box,blocks,timer.getDeltaTime());
 
 	// reset player if they fall off
 	if(p.box.top() > SCREEN_HEIGHT) {

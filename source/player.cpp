@@ -11,13 +11,6 @@ void Player::update(float deltaTime) {
 	// limit player speed
 	box.velocity.x = clamp(box.velocity.x, -RUNSPEED, RUNSPEED);
 	box.velocity.y = clamp(box.velocity.y, MAXRISESPEED, MAXFALLSPEED);
-
-	// move player
-	box.location += (box.velocity * deltaTime);
-
-	// assume player is not on ground
-	// will be set to true while handling block collison
-	box.onground = false;
 }
 
 void Player::respawn() {
