@@ -6,9 +6,7 @@
 class Box {
 public:
 	vec2 location;
-	vec2 velocity;
 	float w, h;
-	bool onground;
 
 	Box();
 	Box(vec2, float, float);

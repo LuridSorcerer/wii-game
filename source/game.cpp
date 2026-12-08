@@ -23,11 +23,11 @@ void Game::update() {
 	updateControls(p, timer.getDeltaTime());
 
 	// apply gravity
-	p.box.velocity.y += GRAVITY * timer.getDeltaTime();
+	p.velocity.y += GRAVITY * timer.getDeltaTime();
 
 	// move player
 	p.update(timer.getDeltaTime());
-	Physics::moveWithCollision(p.box,blocks,timer.getDeltaTime());
+	Physics::moveWithCollision(p,blocks,timer.getDeltaTime());
 
 	// reset player if they fall off
 	if(p.box.top() > SCREEN_HEIGHT) {
@@ -66,12 +66,12 @@ void Game::updateControls(Player& pl, float deltaTime) {
 	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; }
 
 	if (pressed & WPAD_BUTTON_A ) {
-		if ( pl.box.onground ) { pl.box.velocity.y = JUMPSPEED; }
+		if ( pl.onground ) { pl.velocity.y = JUMPSPEED; }
 	}
 
-	pl.box.velocity.x += inputX * ACCEL * deltaTime;
+	pl.velocity.x += inputX * ACCEL * deltaTime;
 
-	if (pl.box.onground && inputX == 0.0f) {
-		Physics::applyFriction(pl.box.velocity.x, FRICTION * deltaTime);
+	if (pl.onground && inputX == 0.0f) {
+		Physics::applyFriction(pl.velocity.x, FRICTION * deltaTime);
 	}
 }

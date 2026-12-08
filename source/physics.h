@@ -3,6 +3,7 @@
 
 #include <vector>
 
+#include "player.h"
 #include "block.h"
 #include "box.h"
 
@@ -16,7 +17,7 @@ private:
 public:
 	static void applyFriction(float&,float);
 	static bool isColliding(const Box&, const Box&);
-	static void moveWithCollision(Box&, const std::vector<Block>&, float);
+	static void moveWithCollision(Player&, const std::vector<Block>&, float);
 };
 
 #endif

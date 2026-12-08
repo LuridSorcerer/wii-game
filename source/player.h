@@ -6,6 +6,8 @@
 class Player {
 public:
 	Box box;
+	vec2 velocity;
+	bool onground;
 
 	/* Player(void)
 	 * Create player object. Values are initialized automatically, but

@@ -5,16 +5,18 @@
 Player::Player()
 	: box(vec2(),32,48) {
 	respawn();
+	velocity = vec2{0.0f, 0.0f};
+	onground = false;
 }
 
 void Player::update(float deltaTime) {
 	// limit player speed
-	box.velocity.x = clamp(box.velocity.x, -RUNSPEED, RUNSPEED);
-	box.velocity.y = clamp(box.velocity.y, MAXRISESPEED, MAXFALLSPEED);
+	velocity.x = clamp(velocity.x, -RUNSPEED, RUNSPEED);
+	velocity.y = clamp(velocity.y, MAXRISESPEED, MAXFALLSPEED);
 }
 
 void Player::respawn() {
 	box.location = vec2(100.0f, 100.0f);
-	box.velocity = vec2(0.0f, 0.0f);
-	box.onground = false;
+	velocity = vec2(0.0f, 0.0f);
+	onground = false;
 }

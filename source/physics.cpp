@@ -19,25 +19,25 @@ bool Physics::isColliding(const Box& pl, const Box& b) {
 		   pl.bottom() > b.top()    + EPSILON;
 }
 
-void Physics::moveWithCollision(Box& pl, const std::vector<Block>& blocks, float deltaTime) {
+void Physics::moveWithCollision(Player& pl, const std::vector<Block>& blocks, float deltaTime) {
 	// store actor's current velocity
 	vec2 moving = pl.velocity;
 	// move pl on the X-axis
-	pl.location.x += pl.velocity.x * deltaTime;
+	pl.box.location.x += pl.velocity.x * deltaTime;
 	// check for and handle X-axis collision
 	for (const auto& b : blocks) {
-		if ( isColliding(pl,b.box) ) {
-			resolveCollisionX(pl,b.box,moving.x);
-			pl.velocity.x = 0.0f; 
+		if ( isColliding(pl.box,b.box) ) {
+			resolveCollisionX(pl.box,b.box,moving.x);
+			pl.velocity.x = 0.0f;
 		}
 	}
 	// move pl on Y-axis
-	pl.location.y += pl.velocity.y * deltaTime;
+	pl.box.location.y += pl.velocity.y * deltaTime;
 	// check for and handle Y-axis collision
 	pl.onground = false;
 	for (const auto& b : blocks) {
-		if ( isColliding(pl,b.box) ) {
-			resolveCollisionY(pl,b.box,moving.y);
+		if ( isColliding(pl.box,b.box) ) {
+			resolveCollisionY(pl.box,b.box,moving.y);
 			pl.velocity.y = 0.0f;
 			if (moving.y > 0.0f) { pl.onground = true; }
 		}
@@ -48,12 +48,12 @@ void Physics::resolveCollisionX(Box& pl, const Box& b, float m) {
 	// if moving right
 	if ( m > 0.0f ) {
 		// snap to block's left edge
-		pl.location.x = ( b.left() - (pl.w / 2) );
+		pl.location.x = ( b.left() - (pl.w / 2.0f) );
 	}
 	// if moving left
 	else if ( m < 0.0f) {
 		// snap to block's right edge
-		pl.location.x = ( b.right() + (pl.w / 2) );
+		pl.location.x = ( b.right() + (pl.w / 2.0f) );
 	}
 }
 
@@ -61,11 +61,11 @@ void Physics::resolveCollisionY(Box& pl, const Box& b, float m) {
 	// if moving up
 	if ( m < 0.0f ) {
 		// snap to block's bottom edge
-		pl.location.y = ( b.bottom() + (pl.h / 2) );
+		pl.location.y = ( b.bottom() + (pl.h / 2.0f) );
 	}
 	// if moving down
 	else if ( m > 0.0f) {
 		// snap to block's top edge
-		pl.location.y = ( b.top() - (pl.h / 2) );
+		pl.location.y = ( b.top() - (pl.h / 2.0f) );
 	}
 }
