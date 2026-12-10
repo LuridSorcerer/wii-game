@@ -16,6 +16,8 @@
 #include "block.h"
 
 class Game {
+private:
+	GRRLIB_texImg *pl_sprite;
 
 public:
 	Timer timer;
@@ -25,6 +27,10 @@ public:
 	/* Game(void)
 	 * Create an instance of the game. */
 	Game();
+
+	/* ~Game(void)
+	 * Destructor, frees dynamically allocated resources. */
+	 ~Game();
 
 	/* init(void)
 	 * Initialize the game object. Any required objects and data will be

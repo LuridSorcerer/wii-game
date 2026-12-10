@@ -17,4 +17,5 @@ void Player::respawn() {
 	box.location = vec2(100.0f, 100.0f);
 	velocity = vec2(0.0f, 0.0f);
 	onground = false;
+	facing = false;
 }

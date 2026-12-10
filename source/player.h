@@ -8,6 +8,7 @@ public:
 	Box box;
 	vec2 velocity;
 	bool onground;
+	bool facing;
 
 	/* Player(void)
 	 * Create player object. Values are initialized automatically, but
