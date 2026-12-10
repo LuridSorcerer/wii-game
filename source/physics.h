@@ -6,8 +6,7 @@
 #include "player.h"
 #include "block.h"
 #include "box.h"
-
-constexpr float EPSILON = 0.001f;
+#include "constants.h"
 
 class Physics {
 private:

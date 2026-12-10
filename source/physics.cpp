@@ -1,5 +1,3 @@
-#include <cmath>
-
 #include "physics.h"
 
 void Physics::applyFriction(float& velocity, float frictionAmount) {

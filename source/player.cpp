@@ -5,8 +5,6 @@
 Player::Player()
 	: box(vec2(),32,48) {
 	respawn();
-	velocity = vec2{0.0f, 0.0f};
-	onground = false;
 }
 
 void Player::update(float deltaTime) {

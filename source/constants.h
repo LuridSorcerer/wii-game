@@ -22,4 +22,6 @@ constexpr u32 SOLID_BLACK    = 0x000000FF;
 constexpr u32 SOLID_DARKGRAY = 0x101010FF;
 constexpr u32 SOLID_WHITE    = 0xFFFFFFFF;
 
+constexpr float EPSILON = 0.001f;
+
 #endif
