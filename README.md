@@ -12,10 +12,10 @@ I've started from their application template for the Wii, which can be found in 
 
 ## Plans
 
-I have done a lot of writing an planning for fantasy tabletop RPG. What
-I would like to do is see if I can turn one of those into a
-side-scrolling action RPG, borrowing elements from Zelda II: The
-Adventure of Link and Castlevania II: Simon's Quest.
+I have done a lot of writing an planning for fantasy tabletop RPG. Let's
+see if I can turn it into an 8-bit style side-scrolling action RPG,
+borrowing elements from Zelda II: The Adventure of Link and Castlevania
+II: Simon's Quest.
 
 How hard could that possibly be? 
 
