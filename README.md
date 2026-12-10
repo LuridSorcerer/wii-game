@@ -22,8 +22,8 @@ How hard could that possibly be?
 The next steps are to:
 1. Learn how to do graphics
 1. learn how to do sounds
-1. ~~~learn how to handle controller input~~~
-1. ~~~decide what the game is going to be~~~
+1. ~~learn how to handle controller input~~
+1. ~~decide what the game is going to be~~
 1. make a bunch of graphics
 1. create sounds and music
 1. pull everything together into a cohesive game experience
