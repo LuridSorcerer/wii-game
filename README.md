@@ -12,15 +12,18 @@ I've started from their application template for the Wii, which can be found in 
 
 ## Plans
 
-This thing compiles and runs in an emulator. Now all I need to replace all the example boilerplate code with an entire game and I'm good to go. 
+I have done a lot of writing an planning for fantasy tabletop RPG. What
+I would like to do is see if I can turn one of those into a
+side-scrolling action RPG, borrowing elements from Zelda II: The
+Adventure of Link and Castlevania II: Simon's Quest.
 
 How hard could that possibly be? 
 
 The next steps are to:
 1. Learn how to do graphics
 1. learn how to do sounds
-1. learn how to handle controller input
-1. decide what the game is going to be
+1. ~~~learn how to handle controller input~~~
+1. ~~~decide what the game is going to be~~~
 1. make a bunch of graphics
 1. create sounds and music
 1. pull everything together into a cohesive game experience
