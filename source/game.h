@@ -30,7 +30,7 @@ public:
 
 	/* ~Game(void)
 	 * Destructor, frees dynamically allocated resources. */
-	 ~Game();
+	~Game();
 
 	/* init(void)
 	 * Initialize the game object. Any required objects and data will be

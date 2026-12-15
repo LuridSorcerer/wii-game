@@ -3,12 +3,17 @@
 
 #include "box.h"
 
+enum Facing {
+	FACING_LEFT,
+	FACING_RIGHT
+};
+
 class Player {
 public:
 	Box box;
 	vec2 velocity;
 	bool onground;
-	bool facing;
+	Facing facing;
 
 	/* Player(void)
 	 * Create player object. Values are initialized automatically, but
@@ -17,10 +22,9 @@ public:
 	Player();
 
 	/* update(float deltaTime)
-	 * Update the player based on the provided delta time since the
-	 * last update. This includes moving the player based on its
-	 * current velocity. */
-	void update(float deltaTime);
+	 * Update the player state based on the delta time since the last
+	 * update. */
+	void update(float /*deltaTime*/);
 
 	/* respawn(void)
 	 * Reset player velocity and position. */

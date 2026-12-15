@@ -1,20 +1,24 @@
-#include "game.h"
+#include <cmath>
 
+#include "game.h"
 #include "placeholder_png.h"
 
 Game::Game() {
 	pl_sprite = nullptr;
-}
-
-Game::~Game() {
-	GRRLIB_FreeTexture(pl_sprite);
-}
-
-void Game::init() {
 	// initialize devices
 	GRRLIB_Init();
 	WPAD_Init();
+}
 
+Game::~Game() {
+	// free textures
+	if(pl_sprite) {GRRLIB_FreeTexture(pl_sprite); pl_sprite = nullptr;}
+	// shut down devices
+	WPAD_Shutdown();
+	GRRLIB_Exit();
+}
+
+void Game::init() {
 	blocks.push_back( Block(100,400,100,10) );
 	blocks.push_back( Block(225,400,100,10) );
 	blocks.push_back( Block(400,200,30,300) );
@@ -25,7 +29,7 @@ void Game::init() {
 
 	// load player texture
 	pl_sprite = GRRLIB_LoadTexture(placeholder_png);
-	GRRLIB_InitTileSet(pl_sprite, 64, 64, 0);
+	GRRLIB_InitTileSet(pl_sprite, PSPRITE_W, PSPRITE_H, 0);
 }
 
 void Game::update() {
@@ -52,10 +56,16 @@ void Game::render() {
 	// clear background
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
 	// draw player
-	if (!p.facing) {
-		GRRLIB_DrawTile(p.box.location.x-32,p.box.location.y-32,pl_sprite,0,1,1,0xFFFFFFFF,0);
+	if (p.facing == FACING_RIGHT) {
+		GRRLIB_DrawTile(
+			floorf(p.box.location.x-PSPRITE_W/2),
+			floorf(p.box.location.y-PSPRITE_H/2),
+			pl_sprite,0,1,1,SOLID_WHITE,0);
 	} else {
-		GRRLIB_DrawTile(p.box.location.x+32,p.box.location.y-32,pl_sprite,0,-1,1,0xFFFFFFFF,0);
+		GRRLIB_DrawTile(
+			floorf(p.box.location.x+PSPRITE_W/2),
+			floorf(p.box.location.y-PSPRITE_H/2),
+			pl_sprite,0,-1,1,SOLID_WHITE,0);
 	}
 	// draw each box
 	for (const auto& b : blocks) {
@@ -82,8 +92,8 @@ void Game::updateControls(Player& pl, float deltaTime) {
 
 	float inputX = 0.0f;
 
-	if (held & WPAD_BUTTON_LEFT ) { inputX -= 1.0f; pl.facing = true;  }
-	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; pl.facing = false; }
+	if (held & WPAD_BUTTON_LEFT ) { inputX -= 1.0f; pl.facing = FACING_LEFT;  }
+	if (held & WPAD_BUTTON_RIGHT) { inputX += 1.0f; pl.facing = FACING_RIGHT; }
 
 	if (pressed & WPAD_BUTTON_A ) {
 		if ( pl.onground ) { pl.velocity.y = JUMPSPEED; }
