@@ -56,20 +56,16 @@ void Game::render() {
 	// clear background
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
 	// draw player
-	u32 tile = 0;
-	if (p.velocity.x == 0.0f) { /* leave tile = 0 */}
-	else if ( ((u32)p.box.location.x/16) % 2 ) { tile = 1; }
-	else { tile = 2; }
 	if (p.facing == FACING_RIGHT) {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x-PSPRITE_W/2),
 			floorf(p.box.location.y-PSPRITE_H/2),
-			pl_sprite,0,1,1,SOLID_WHITE,tile);
+			pl_sprite,0,1,1,SOLID_WHITE,p.tile);
 	} else {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x+PSPRITE_W/2),
 			floorf(p.box.location.y-PSPRITE_H/2),
-			pl_sprite,0,-1,1,SOLID_WHITE,tile);
+			pl_sprite,0,-1,1,SOLID_WHITE,p.tile);
 	}
 	// draw each box
 	for (const auto& b : blocks) {

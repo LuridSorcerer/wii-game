@@ -14,6 +14,7 @@ public:
 	vec2 velocity;
 	bool onground;
 	Facing facing;
+	unsigned int tile; /* TODO: Create Enum for sprite names */
 
 	/* Player(void)
 	 * Create player object. Values are initialized automatically, but
