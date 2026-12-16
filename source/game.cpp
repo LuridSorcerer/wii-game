@@ -58,9 +58,9 @@ void Game::render() {
 	// draw player
 	if (p.facing == FACING_RIGHT) {
 		GRRLIB_DrawTile(
-			floorf(p.box.location.x-PSPRITE_W/2),
+			floorf(p.box.location.x - (PSPRITE_W/2)),
 			floorf(p.box.location.y-PSPRITE_H/2),
-			pl_sprite,0,1,1,SOLID_WHITE,p.tile);
+			pl_sprite,0,p.facing,1,SOLID_WHITE,p.tile);
 	} else {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x+PSPRITE_W/2),

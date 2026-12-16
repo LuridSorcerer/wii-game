@@ -4,8 +4,8 @@
 #include "box.h"
 
 enum Facing {
-	FACING_LEFT,
-	FACING_RIGHT
+	FACING_LEFT  = 0,
+	FACING_RIGHT = 1
 };
 
 class Player {
