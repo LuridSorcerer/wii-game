@@ -27,4 +27,6 @@ constexpr u32 PSPRITE_H = 64;
 
 constexpr float EPSILON = 0.001f;
 
+constexpr int STRIDE = 16;
+
 #endif

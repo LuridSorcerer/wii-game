@@ -43,8 +43,8 @@ void Game::update() {
 	p.velocity.y += GRAVITY * timer.getDeltaTime();
 
 	// move player
-	p.update(timer.getDeltaTime());
 	Physics::moveWithCollision(p,blocks,timer.getDeltaTime());
+	p.update(timer.getDeltaTime());
 
 	// reset player if they fall off
 	if(p.box.top() > SCREEN_HEIGHT) {
@@ -56,11 +56,12 @@ void Game::render() {
 	// clear background
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
 	// draw player
+	p.updateSprite();
 	if (p.facing == FACING_RIGHT) {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x - (PSPRITE_W/2)),
 			floorf(p.box.location.y-PSPRITE_H/2),
-			pl_sprite,0,p.facing,1,SOLID_WHITE,p.tile);
+			pl_sprite,0,1,1,SOLID_WHITE,p.tile);
 	} else {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x+PSPRITE_W/2),

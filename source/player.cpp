@@ -13,12 +13,10 @@ void Player::update(float /*deltaTime*/) {
 	// limit player speed
 	velocity.x = clamp(velocity.x, -RUNSPEED, RUNSPEED);
 	velocity.y = clamp(velocity.y, MAXRISESPEED, MAXFALLSPEED);
-	// select player sprite
-	if ( !onground ) { tile = 3; }
-	else if (velocity.x == 0.0f) { tile = 0;}
-	else if ( ((unsigned int)box.location.x / 16) % 2) { tile = 1; }
-	else { tile = 2; }
 	// future player state updates go here
+	if ( velocity.x == 0.0f ) {
+		walkDistance = 0.0f;
+	}
 }
 
 void Player::respawn() {
@@ -26,5 +24,18 @@ void Player::respawn() {
 	velocity = vec2(0.0f, 0.0f);
 	onground = false;
 	facing = FACING_RIGHT;
-	tile = 0;
+	tile = SPRITE_STANDING;
+	walkDistance = 0.0f;
+}
+
+void Player::updateSprite() {
+	if ( !onground ) {
+		tile = SPRITE_JUMPING;
+	} else if (velocity.x == 0.0f) {
+		tile = SPRITE_STANDING;
+	} else if ( ((signed int)walkDistance / STRIDE) % 2 ) {
+		tile = SPRITE_WALKING_1;
+	} else {
+		tile = SPRITE_WALKING_2;
+	}
 }

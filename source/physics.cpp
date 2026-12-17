@@ -21,7 +21,9 @@ void Physics::moveWithCollision(Player& pl, const std::vector<Block>& blocks, fl
 	// store actor's current velocity
 	vec2 moving = pl.velocity;
 	// move pl on the X-axis
-	pl.box.location.x += pl.velocity.x * deltaTime;
+	float moveDistance = pl.velocity.x * deltaTime;
+	pl.box.location.x += moveDistance;
+	pl.walkDistance += moveDistance;
 	// check for and handle X-axis collision
 	for (const auto& b : blocks) {
 		if ( isColliding(pl.box,b.box) ) {
