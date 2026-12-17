@@ -1,3 +1,5 @@
+#include <cmath>
+
 #include "physics.h"
 
 void Physics::applyFriction(float& velocity, float frictionAmount) {
@@ -20,10 +22,10 @@ bool Physics::isColliding(const Box& pl, const Box& b) {
 void Physics::moveWithCollision(Player& pl, const std::vector<Block>& blocks, float deltaTime) {
 	// store actor's current velocity
 	vec2 moving = pl.velocity;
+	// store actor's current x posiition
+	float startPosition = pl.box.location.x;
 	// move pl on the X-axis
-	float moveDistance = pl.velocity.x * deltaTime;
-	pl.box.location.x += moveDistance;
-	pl.walkDistance += moveDistance;
+	pl.box.location.x += pl.velocity.x * deltaTime;
 	// check for and handle X-axis collision
 	for (const auto& b : blocks) {
 		if ( isColliding(pl.box,b.box) ) {
@@ -31,6 +33,9 @@ void Physics::moveWithCollision(Player& pl, const std::vector<Block>& blocks, fl
 			pl.velocity.x = 0.0f;
 		}
 	}
+	// calculate and store the difference in x position
+	pl.walkDistance += fabsf( pl.box.location.x - startPosition );
+
 	// move pl on Y-axis
 	pl.box.location.y += pl.velocity.y * deltaTime;
 	// check for and handle Y-axis collision

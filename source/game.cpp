@@ -43,8 +43,9 @@ void Game::update() {
 	p.velocity.y += GRAVITY * timer.getDeltaTime();
 
 	// move player
-	Physics::moveWithCollision(p,blocks,timer.getDeltaTime());
 	p.update(timer.getDeltaTime());
+	Physics::moveWithCollision(p,blocks,timer.getDeltaTime());
+	p.updateSprite();
 
 	// reset player if they fall off
 	if(p.box.top() > SCREEN_HEIGHT) {
@@ -56,7 +57,6 @@ void Game::render() {
 	// clear background
 	GRRLIB_FillScreen(SOLID_DARKGRAY);
 	// draw player
-	p.updateSprite();
 	if (p.facing == FACING_RIGHT) {
 		GRRLIB_DrawTile(
 			floorf(p.box.location.x - (PSPRITE_W/2)),

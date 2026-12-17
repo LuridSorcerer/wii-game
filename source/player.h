@@ -21,7 +21,7 @@ public:
 	vec2 velocity;
 	bool onground;
 	Facing facing;
-	unsigned int tile; /* TODO: Create Enum for sprite names */
+	SpriteClip tile;
 	float walkDistance;
 
 	/* Player(void)
@@ -42,7 +42,7 @@ public:
 	/* updateSprite()
 	 * Selects a sprite for rendering based on the player's current
 	 * state (on ground, movement distance and direction, etc.) */
-	 void updateSprite();
+	void updateSprite();
 };
 
 #endif
